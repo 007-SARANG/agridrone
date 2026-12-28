@@ -1,9 +1,10 @@
-# AgriDrone — Crop Disease Detection + Inference Optimization
+# AgriDrone · Crop disease detection on a CPU
 
-Fine-tune a YOLO26 object detector to **detect and localize crop diseases** in
-leaf images, then prove it is genuinely deployable by exporting to ONNX,
-quantizing (FP16 / INT8), and benchmarking real inference latency — not just
-training accuracy.
+AgriDrone uses YOLO26 to locate signs of crop disease in leaf images. The project compares how exporting the same detector changes response time and detection quality.
+
+**Which model should I run?** On the benchmark laptop, ONNX FP32 reduced mean inference time from **84.35 ms to 32.92 ms** per image (2.56× speedup). PlantDoc test mAP@0.5 fell from 0.6015 to 0.5839. Use PyTorch FP32 when accuracy matters most, or ONNX FP32 for the lowest measured latency. The INT8 export scored zero mAP and should be excluded from deployment.
+
+[Benchmark table and test conditions](reports/phase3_benchmark.md) · [Dataset analysis](reports/eda_report.md) · [Serving code](src/agridrone/serving.py) · [Tests](tests/)
 
 > **Status:** All six implementation phases are delivered: data, training,
 > measured ONNX benchmarking, API, browser demo, and deployment/CI tooling.
