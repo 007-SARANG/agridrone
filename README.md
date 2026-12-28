@@ -11,11 +11,23 @@ AgriDrone uses YOLO26 to locate signs of crop disease in leaf images. The projec
 > Real ONNX inference has been checked locally. Docker execution still requires
 > verification on a Docker-enabled host; see [verification](reports/completion.md).
 
+## Browser demo
+
+[![AgriDrone runs FP32 detection on an apple leaf photo and filters three bounding boxes down to two](AgriDrone-browser.gif)](AgriDrone-browser.gif)
+
+**18 seconds · YOLO26 ONNX FP32 · CPU**
+
+In this local browser run, **Run detection** returned three regions labeled **Apple rust leaf** at 92.9%, 80.3% and 36.1% confidence. Raising the display threshold from 25% to 73% hides the weakest box and keeps the two strongest. The slider filters the cached result without uploading the photo or running the model again.
+
+[Download the MP4](AgriDrone-browser.mp4?raw=true) · [Full-size GIF](AgriDrone-browser.gif) · [Run locally](#phase-5--browser-demo)
+
+The photo comes from the [PlantDoc test set](https://github.com/pratikkayal/PlantDoc-Object-Detection-Dataset) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), file `99e886623c2080c22f6519b0e708c531.jpg`). The app overlays model predictions on the photo. This selected example illustrates the interface. See the [test-set benchmarks](reports/phase3_benchmark.md) for model performance.
+
 ## Check the inference service
 
 [![AgriDrone API health, readiness, test results and saved CPU timings](AgriDrone-demo.gif)](AgriDrone-demo.gif)
 
-This terminal recording shows a live FastAPI health check, a failed readiness check without the trained ONNX file, and 59 passing API and benchmark tests. The final chart reads the [saved CPU report](reports/phase3_benchmark.md). No crop predictions are generated in this recording.
+This separate terminal recording shows how the service behaves **without the weights mounted**. The FastAPI health check succeeds, the readiness check fails as expected, and 59 API and benchmark tests pass. The final chart reads the [saved CPU report](reports/phase3_benchmark.md). No crop predictions are generated in this recording.
 
 ## From annotated leaves to browser predictions
 
