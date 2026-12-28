@@ -11,6 +11,31 @@ AgriDrone uses YOLO26 to locate signs of crop disease in leaf images. The projec
 > Real ONNX inference has been checked locally. Docker execution still requires
 > verification on a Docker-enabled host; see [verification](reports/completion.md).
 
+## From annotated leaves to browser predictions
+
+```mermaid
+flowchart TD
+    D[PlantDoc images and boxes] --> T[Fine-tune YOLO26]
+    T --> W[PyTorch weights]
+    W --> E[Export ONNX variants]
+    W --> B[CPU latency and test accuracy]
+    E --> B
+    B -->|Selected model| M[ONNX FP32]
+    U[Browser image upload] --> A[FastAPI predict endpoint]
+    M --> A
+    A --> R[Boxes, class labels and scores]
+    style M fill:#dcfce7,stroke:#15803d,color:#14532d
+```
+
+### What the detector sees and how fast it runs
+
+| PlantDoc samples | CPU inference time |
+| --- | --- |
+| [![Grid of PlantDoc leaf images](reports/eda_plots/sample_grid.png)](reports/eda_plots/sample_grid.png) | [![Measured CPU latency by model format](reports/phase3_plots/latency.png)](reports/phase3_plots/latency.png) |
+| Dataset examples from the [exploratory analysis](reports/eda_report.md). | [100 timed runs per model](reports/phase3_benchmark.md) after 10 warmups at 640 × 640. |
+
+Open either image for a larger view. The left panel shows source data. To see fresh predictions, follow the [browser demo](#phase-5--browser-demo) with a trained model loaded.
+
 ## Honest task framing
 
 This project uses **[PlantDoc](https://github.com/pratikkayal/PlantDoc-Object-Detection-Dataset)**,
