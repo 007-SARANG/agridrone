@@ -11,6 +11,12 @@ AgriDrone uses YOLO26 to locate signs of crop disease in leaf images. The projec
 > Real ONNX inference has been checked locally. Docker execution still requires
 > verification on a Docker-enabled host; see [verification](reports/completion.md).
 
+## Check the inference service
+
+[![AgriDrone API health, readiness, test results and saved CPU timings](AgriDrone-demo.gif)](AgriDrone-demo.gif)
+
+This terminal recording shows a live FastAPI health check, a failed readiness check without the trained ONNX file, and 59 passing API and benchmark tests. The final chart reads the [saved CPU report](reports/phase3_benchmark.md). No crop predictions are generated in this recording.
+
 ## From annotated leaves to browser predictions
 
 ```mermaid
